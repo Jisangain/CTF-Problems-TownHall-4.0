@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Generate Gift</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div style="font-weight: bold; font-size: 1.25rem; margin-right: auto; color: white;">CTF Shop</div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <p style="color: #ef4444;">Restricted Area</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="messages">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <div class="auth-form" style="margin-top: 2rem; border-color: #ef4444;">
+            <h3 style="text-align: center; margin-bottom: 1.5rem;">Generate Gift Code</h3>
+            <form method="POST" action="{{ url_for('gen') }}">
+                <button type="submit" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">Generate New $150 Gift Code</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Website Info: Name: Jane Doe | Email: contact@premiumctfshop.com | Phone: +1-555-0199 | Location: 312, Srinivasa Ramanujan, NIT</p>
+    </footer>
+</body>
+</html>

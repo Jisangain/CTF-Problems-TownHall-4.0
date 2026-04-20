@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium CTF Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div style="font-weight: bold; font-size: 1.25rem; margin-right: auto; color: white;">CTF Shop</div>
+        {% if 'user_id' in session %}
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            {% if 'user_id' in session %}
+                <h1>Welcome to the Premium Shop, {{ session.username }}!</h1>
+            {% else %}
+                <h1>Welcome to the Premium Shop!</h1>
+            {% endif %}
+            <p style="color: #94a3b8; font-size: 1.1rem;">Select from our exclusive collection.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="messages">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        <div class="shop-grid">
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/apple.png') }}" alt="Apple">
+                <h3>Fresh Apple</h3>
+                <div class="price">$10</div>
+                <button onclick="openModal('apple')" {% if session.get('role') == 0 %}disabled{% endif %}>Purchase Apple</button>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/banana.png') }}" alt="Banana">
+                <h3>Golden Banana</h3>
+                <div class="price">$20</div>
+                <button onclick="openModal('banana')" {% if session.get('role') == 0 %}disabled{% endif %}>Purchase Banana</button>
+            </div>
+
+            <div class="card">
+                <img src="{{ url_for('static', filename='images/chocolate.png') }}" alt="Chocolate">
+                <h3>Premium Dark Chocolate</h3>
+                <div class="price">$100</div>
+                <button onclick="openModal('chocolate')" {% if session.get('role') == 0 %}disabled{% endif %}>Purchase Chocolate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content auth-form">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 style="margin-top:0; margin-bottom: 1.5rem;">Purchase Information</h3>
+            <form id="purchaseForm" method="POST" action="{{ url_for('buy') }}">
+                <input type="hidden" name="item" id="modalItem" value="">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="number" placeholder="Contact Number" required>
+                <input type="text" name="location" placeholder="Shipping Location" required>
+                <button type="submit">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Website Info: Name: Jane Doe | Email: contact@premiumctfshop.com | Phone: +1-555-0199 | Location: 312, Srinivasa Ramanujan, NIT</p>
+    </footer>
+
+    <script>
+        var modal = document.getElementById("purchaseModal");
+        var itemInput = document.getElementById("modalItem");
+
+        function openModal(item) {
+            itemInput.value = item;
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
